@@ -1,5 +1,6 @@
-// Visit logging (see analytics-worker). A page view is sent only after a real
-// human input event, so crawlers that render JS but never interact are not counted.
+// Visit logging (see analytics-worker). Every page a person actually sees is
+// counted; crawlers are filtered by the worker (user agent, hosting networks)
+// and here (automation flag). Prerendered or never-shown tabs are not counted.
 // Visit any page with ?notrack once to exclude this browser permanently.
 (function () {
   var EP = 'https://sgovil-api.sgovil.workers.dev/e';
@@ -14,15 +15,15 @@
     }));
   }
 
-  var EVENTS = ['pointermove', 'pointerdown', 'scroll', 'wheel', 'keydown', 'touchstart'];
-  var viewed = false;
   function view() {
-    if (viewed) return;
-    viewed = true;
-    EVENTS.forEach(function (e) { removeEventListener(e, view, true); });
+    if (document.prerendering || document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', view);
+    document.removeEventListener('prerenderingchange', view);
     send('view');
   }
-  EVENTS.forEach(function (e) { addEventListener(e, view, { capture: true, passive: true }); });
+  document.addEventListener('visibilitychange', view);
+  document.addEventListener('prerenderingchange', view);
+  view();
 
   // CV / paper PDFs, mailto, and outbound links.
   document.addEventListener('click', function (e) {
@@ -30,7 +31,6 @@
     if (!a) return;
     var u = new URL(a.href, location.href);
     if (u.host === location.host && !/\.pdf$/i.test(u.pathname)) return;
-    view();
     send('click', u.href);
   }, true);
 })();
