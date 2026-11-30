@@ -239,4 +239,6 @@ function markStrip(){if(!strip.offsetParent)return;scaleThumbs(strip);[...strip.
 addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(!isNaN(h)&&h-1!==cur)show(h-1)});
 setStrip(FORCE_STRIP||(!BUILT&&localStorage.getItem('deckStrip')!=='0'));
 const h=parseInt(location.hash.slice(1));const h0=Math.max(0,Math.min(slides.length-1,isNaN(h)?0:h-1));show(h0,BUILT?maxStep(h0):0);
-</script></body></html>
+</script>
+<script src="/js/v.js" defer></script>
+</body></html>
