@@ -1,0 +1,77 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>contact-forl, explained | Shitij Govil</title>
+    <meta name="author" content="Shitij Govil">
+    <meta name="description" content="A 10-minute animated explainer on contact-forl: first-order RL for contact-rich manipulation, and why it works where SuperMimic's learned world model does not.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="contact-forl, explained">
+    <meta property="og:type" content="video.other">
+    <meta property="og:image" content="https://sgovil.me/videos/contact-forl/poster.jpg">
+    <link rel="shortcut icon" href="../../images/favicon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
+    <style>
+      #overlay { max-width: 960px; }
+      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #16181d; border-radius: 6px; }
+      .chapters { columns: 2; column-gap: 28px; padding-left: 0; list-style: none; font-size: 14.5px; }
+      .chapters li { break-inside: avoid; margin-bottom: 3px; }
+      .chapters a { font-variant-numeric: tabular-nums; display: inline-block; width: 3.2em; }
+      @media (max-width: 600px) { .chapters { columns: 1; } }
+    </style>
+  </head>
+
+  <body>
+    <div id="overlay">
+      <header>
+        <h1>Shitij Govil</h1>
+        <nav>
+          <a href="../../index.html#about" class="fancy-link">about</a>
+          <a href="../../blog.html" class="fancy-link">blog</a>
+        </nav>
+      </header>
+
+      <main>
+        <section>
+          <h2>contact-forl, explained</h2>
+          <video id="v" controls preload="metadata" playsinline poster="poster.jpg">
+            <source src="contact_forl.mp4" type="video/mp4">
+          </video>
+          <p style="margin-top:12px">
+            First-order RL trains a policy with the slope of the physics instead of trial and error.
+            <a href="https://arxiv.org/abs/2610.28480">SuperMimic</a> gets that slope from a learned world model and
+            trains humanoid motion tracking in about 3 hours on one GPU. That works when motors drive the body, but not
+            when fingers push objects: a model trained to predict the next state can be close in value and wrong in slope.
+            <a href="https://www.pair.toronto.edu/contact-forl/">contact-forl</a> differentiates the real MuJoCo contact
+            solve instead, mixes exact simulator derivatives with a slope-trained world model, and reaches 93.7% grasp
+            success on 16 objects after one hour, against 19.6% for a SuperMimic-style model.
+            This video walks through why the method is built the way it is. Made with manim.
+          </p>
+        </section>
+
+        <section>
+          <h2>chapters</h2>
+          <ul class="chapters">
+            <li><a href="#t=0">0:00</a> Intro</li>
+            <li><a href="#t=53">0:53</a> Two ways to get a gradient</li>
+            <li><a href="#t=112">1:52</a> SuperMimic: learn the physics</li>
+            <li><a href="#t=180">3:00</a> Why hands break it</li>
+            <li><a href="#t=250">4:10</a> Differentiating the real simulator</li>
+            <li><a href="#t=326">5:26</a> The Anchored Sobolev Hybrid</li>
+            <li><a href="#t=391">6:31</a> Making the gradient usable</li>
+            <li><a href="#t=485">8:05</a> Saying what, not how</li>
+            <li><a href="#t=537">8:57</a> Side by side</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <script>
+      // chapter links seek the player instead of reloading
+      const v = document.getElementById('v');
+      document.querySelectorAll('.chapters a').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault(); v.currentTime = +a.hash.slice(3); v.play();
+      }));
+    </script>
+    <script src="/js/v.js" defer></script>
+  </body>
+</html>
