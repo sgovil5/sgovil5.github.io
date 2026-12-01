@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>AMP1 &amp; HALO, explained | Shitij Govil</title>
+    <meta name="author" content="Shitij Govil">
+    <meta name="description" content="A 19-minute animated explainer on AMP1 and HALO: two Apple papers that get general robot behavior without hours of teleoperated data, in opposite ways.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="AMP1 & HALO, explained">
+    <meta property="og:type" content="video.other">
+    <meta property="og:image" content="https://sgovil.me/videos/amp-halo/poster.jpg">
+    <link rel="shortcut icon" href="../../images/favicon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
+    <style>
+      #overlay { max-width: 960px; }
+      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #16181d; border-radius: 6px; }
+      .chapters { columns: 2; column-gap: 28px; padding-left: 0; list-style: none; font-size: 14.5px; }
+      .chapters li { break-inside: avoid; margin-bottom: 3px; }
+      .chapters a { font-variant-numeric: tabular-nums; display: inline-block; width: 3.2em; }
+      @media (max-width: 600px) { .chapters { columns: 1; } }
+    </style>
+  </head>
+
+  <body>
+    <div id="overlay">
+      <header>
+        <h1>Shitij Govil</h1>
+        <nav>
+          <a href="../../index.html#about" class="fancy-link">about</a>
+          <a href="../../blog.html" class="fancy-link">blog</a>
+        </nav>
+      </header>
+
+      <main>
+        <section>
+          <h2>AMP1 &amp; HALO, explained</h2>
+          <video id="v" controls preload="metadata" playsinline poster="poster.jpg">
+            <source src="amp_halo.mp4" type="video/mp4">
+          </video>
+          <p style="margin-top:12px">
+            Two recent papers from Apple get general robot behavior without hours of teleoperated data, in opposite ways.
+            <a href="https://arxiv.org/abs/2611.09892">AMP1</a> puts a frontier model in the control loop: it drives a
+            robot arm by writing Python against a thin harness and checking every outcome, with no robot training, and
+            succeeds in 96.3% of real-world trials.
+            <a href="https://arxiv.org/abs/2611.06908">HALO</a> trains a Unitree G1 humanoid only on about 300 hours of
+            synthetic data from 1,000 generated homes, and succeeds in 91% of 360 trials in real homes it had never seen.
+            This video walks through the motivation and method of both. Made with manim.
+          </p>
+        </section>
+
+        <section>
+          <h2>chapters</h2>
+          <ul class="chapters">
+            <li><a href="#t=0">0:00</a> Intro: the data bottleneck</li>
+            <li><a href="#t=79">1:19</a> AMP1: the model writes the controller</li>
+            <li><a href="#t=183">3:03</a> AMP1: the harness</li>
+            <li><a href="#t=294">4:54</a> AMP1: one episode, turn by turn</li>
+            <li><a href="#t=395">6:35</a> AMP1: results and lessons</li>
+            <li><a href="#t=544">9:04</a> HALO: the humanoid data problem</li>
+            <li><a href="#t=642">10:42</a> HALO: the data engine</li>
+            <li><a href="#t=760">12:40</a> HALO: planning motion from pixels</li>
+            <li><a href="#t=880">14:40</a> HALO: the tracker</li>
+            <li><a href="#t=975">16:15</a> HALO: results</li>
+            <li><a href="#t=1057">17:37</a> Side by side</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <script>
+      // chapter links seek the player instead of reloading
+      const v = document.getElementById('v');
+      document.querySelectorAll('.chapters a').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault(); v.currentTime = +a.hash.slice(3); v.play();
+      }));
+    </script>
+    <script src="/js/v.js" defer></script>
+  </body>
+</html>
