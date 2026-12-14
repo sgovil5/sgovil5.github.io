@@ -1,0 +1,79 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>energy-based models and Energy-Based Reasoners, explained | Shitij Govil</title>
+    <meta name="author" content="Shitij Govil">
+    <meta name="description" content="A 16-minute animated explainer on energy-based models and Energy-Based Reasoners: looped reasoning as gradient descent on a learned energy.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="energy-based models and Energy-Based Reasoners, explained">
+    <meta property="og:type" content="video.other">
+    <meta property="og:image" content="https://sgovil.me/videos/ebr/poster.jpg">
+    <link rel="shortcut icon" href="../../images/favicon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
+    <style>
+      #overlay { max-width: 960px; }
+      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #16181d; border-radius: 6px; }
+      .chapters { columns: 2; column-gap: 28px; padding-left: 0; list-style: none; font-size: 14.5px; }
+      .chapters li { break-inside: avoid; margin-bottom: 3px; }
+      .chapters a { font-variant-numeric: tabular-nums; display: inline-block; width: 3.2em; }
+      @media (max-width: 600px) { .chapters { columns: 1; } }
+    </style>
+  </head>
+
+  <body>
+    <div id="overlay">
+      <header>
+        <h1>Shitij Govil</h1>
+        <nav>
+          <a href="../../index.html#about" class="fancy-link">about</a>
+          <a href="../../blog.html" class="fancy-link">blog</a>
+        </nav>
+      </header>
+
+      <main>
+        <section>
+          <h2>energy-based models and Energy-Based Reasoners, explained</h2>
+          <video id="v" controls preload="metadata" playsinline poster="poster.jpg">
+            <source src="ebr.mp4" type="video/mp4">
+          </video>
+          <p style="margin-top:12px">
+            An energy-based model scores how well an answer fits a question and finds answers by going downhill on that score.
+            <a href="https://arxiv.org/abs/2611.08977">Energy-Based Reasoners</a> put such an energy on the latent state of a
+            looped reasoner like TRM, so each loop step is a gradient step. One learned function then steers each step,
+            says when to stop (the gradient goes flat), and picks among samples (lowest energy wins). Trained through its own
+            descent, with a loss that lets only correct answers converge and exploration over many trajectories, a 1.8M-parameter
+            model reaches 99.4% single-sample accuracy on Sudoku-Extreme, and 99.9% with 345&times; less inference compute than
+            the next-best model. The first part of the video covers energy-based models in general. Made with manim.
+          </p>
+        </section>
+
+        <section>
+          <h2>chapters</h2>
+          <ul class="chapters">
+            <li><a href="#t=0">0:00</a> Intro</li>
+            <li><a href="#t=75">1:15</a> What an energy is</li>
+            <li><a href="#t=144">2:24</a> Energy and probability</li>
+            <li><a href="#t=215">3:35</a> How energies are trained</li>
+            <li><a href="#t=294">4:54</a> Looped reasoners</li>
+            <li><a href="#t=383">6:23</a> Energy-Based Reasoners</li>
+            <li><a href="#t=479">7:59</a> Training through descent</li>
+            <li><a href="#t=556">9:16</a> Exploring many answers (SXM)</li>
+            <li><a href="#t=642">10:42</a> Results: Sudoku and mazes</li>
+            <li><a href="#t=722">12:02</a> When to stop, which to pick</li>
+            <li><a href="#t=805">13:25</a> Many answers, ablations</li>
+            <li><a href="#t=890">14:50</a> Limits and recap</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <script>
+      // chapter links seek the player instead of reloading
+      const v = document.getElementById('v');
+      document.querySelectorAll('.chapters a').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault(); v.currentTime = +a.hash.slice(3); v.play();
+      }));
+    </script>
+    <script src="/js/v.js" defer></script>
+  </body>
+</html>
