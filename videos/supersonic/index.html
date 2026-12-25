@@ -1,0 +1,81 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>SuperSONIC, explained | Shitij Govil</title>
+    <meta name="author" content="Shitij Govil">
+    <meta name="description" content="A 20-minute animated explainer on SuperSONIC, a humanoid system from NVIDIA where walking, climbing, grasping, and opening doors share one motion code, and why each part is built the way it is.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="SuperSONIC, explained">
+    <meta property="og:type" content="video.other">
+    <meta property="og:image" content="https://sgovil.me/videos/supersonic/poster.jpg">
+    <link rel="shortcut icon" href="../../images/favicon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
+    <style>
+      #overlay { max-width: 960px; }
+      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #16181d; border-radius: 6px; }
+      .chapters { columns: 2; column-gap: 28px; padding-left: 0; list-style: none; font-size: 14.5px; }
+      .chapters li { break-inside: avoid; margin-bottom: 3px; }
+      .chapters a { font-variant-numeric: tabular-nums; display: inline-block; width: 3.2em; }
+      @media (max-width: 600px) { .chapters { columns: 1; } }
+    </style>
+  </head>
+
+  <body>
+    <div id="overlay">
+      <header>
+        <h1>Shitij Govil</h1>
+        <nav>
+          <a href="../../index.html#about" class="fancy-link">about</a>
+          <a href="../../blog.html" class="fancy-link">blog</a>
+        </nav>
+      </header>
+
+      <main>
+        <section>
+          <h2>SuperSONIC, explained</h2>
+          <video id="v" controls preload="metadata" playsinline poster="poster.jpg">
+            <source src="supersonic.mp4" type="video/mp4">
+          </video>
+          <p style="margin-top:12px">
+            Humanoid skills usually come from separate systems that rarely share data: a planner for walking, depth-based RL
+            for stairs, imitation for hands. <a href="https://nvlabs.github.io/SuperSONIC/">SuperSONIC</a> (NVIDIA, 2026;
+            <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf">report</a>) has them all write the same
+            short code for whole-body motion: 96 numbers, 50 times a second. A fast controller turns the code into balance and
+            contact, a perceptive policy writes the code from camera images, and a reasoning model picks the next goal.
+            This video builds the system from the bottom up and asks at each step why it is designed that way: motion and
+            intention tokens, separate critics, flow matching and autoregression over the same code, simulated data, token
+            refitting, and practice with GRPO. Made with manim.
+          </p>
+        </section>
+
+        <section>
+          <h2>chapters</h2>
+          <ul class="chapters">
+            <li><a href="#t=0">0:00</a> Intro: one robot, many skills</li>
+            <li><a href="#t=61">1:01</a> Three systems, three speeds</li>
+            <li><a href="#t=130">2:10</a> Why motion tracking</li>
+            <li><a href="#t=201">3:21</a> The motion token</li>
+            <li><a href="#t=309">5:09</a> The intention token</li>
+            <li><a href="#t=419">6:59</a> Training the controller</li>
+            <li><a href="#t=508">8:28</a> Telling the robot what you want</li>
+            <li><a href="#t=590">9:50</a> System 1, version A: flow matching</li>
+            <li><a href="#t=713">11:53</a> System 1, version B: a language model</li>
+            <li><a href="#t=842">14:02</a> Making enough data</li>
+            <li><a href="#t=926">15:26</a> When the controller changes</li>
+            <li><a href="#t=1011">16:51</a> Practice in simulation</li>
+            <li><a href="#t=1096">18:16</a> Putting it together</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <script>
+      // chapter links seek the player instead of reloading
+      const v = document.getElementById('v');
+      document.querySelectorAll('.chapters a').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault(); v.currentTime = +a.hash.slice(3); v.play();
+      }));
+    </script>
+    <script src="/js/v.js" defer></script>
+  </body>
+</html>
